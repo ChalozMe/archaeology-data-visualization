@@ -1,4 +1,4 @@
-#include "MeshGenerator.hpp"
+#include "MeshGenerator.h"
 #include <glm/gtc/constants.hpp>
 #include <unordered_map>
 

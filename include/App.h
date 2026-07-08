@@ -1,10 +1,10 @@
 #pragma once
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
-#include "Volume.hpp"
-#include "Mesh.hpp"
-#include "Camera.hpp"
-#include "Shader.hpp"
+#include "Volume.h"
+#include "Mesh.h"
+#include "Camera.h"
+#include "Shader.h"
 
 class App {
 public:

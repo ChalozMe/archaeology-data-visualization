@@ -1,5 +1,5 @@
-#include "Volume.hpp"
-#include "MeshGenerator.hpp"
+#include "Volume.h"
+#include "MeshGenerator.h"
 #include <iostream>
 
 int main() {

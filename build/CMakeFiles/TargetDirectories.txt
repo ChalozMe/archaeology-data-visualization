@@ -1,0 +1,3 @@
+/home/chalo/projects/visorArque/build/CMakeFiles/visor.dir
+/home/chalo/projects/visorArque/build/CMakeFiles/edit_cache.dir
+/home/chalo/projects/visorArque/build/CMakeFiles/rebuild_cache.dir

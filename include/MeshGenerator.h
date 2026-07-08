@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <glm/glm.hpp>
-#include "Volume.hpp"
+#include "Volume.h"
 
 struct Vertex {
     glm::vec3 position;
