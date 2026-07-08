@@ -1,0 +1,16 @@
+#pragma once
+#include <GL/glew.h>
+
+class Mesh {
+public:
+    Mesh();
+    ~Mesh();
+
+    void setData(const float* vertices, size_t count, GLenum drawType = GL_STATIC_DRAW);
+    void draw() const;
+    size_t getVertexCount() const { return vertexCount; }
+
+private:
+    GLuint vao, vbo;
+    size_t vertexCount;
+};
