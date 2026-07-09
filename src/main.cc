@@ -1,20 +1,22 @@
-#include "Volume.h"
-#include "MeshGenerator.h"
+#include "App.h"
 #include <iostream>
 
 int main() {
-    Volume vol;
-    if (!vol.loadFromFolder("data/tomografias")) {
+    try {
+        App app;
+        if (!app.init(1024, 768, "data/tomografias")) {
+            std::cerr << "Fallo al inicializar la aplicación." << std::endl;
+            return -1;
+        }
+        std::cout << "Aplicación iniciada correctamente. Ejecutando..." << std::endl;
+        app.run();
+        std::cout << "Aplicación terminada correctamente." << std::endl;
+    } catch (const std::exception& e) {
+        std::cerr << "Excepción capturada: " << e.what() << std::endl;
         return -1;
-    }
-
-    auto verts = MeshGenerator::generate(vol, false);
-    std::cout << "Vértices generados: " << verts.size() << std::endl;
-    if (!verts.empty()) {
-        std::cout << "Primer vértice: (" 
-                  << verts[0].position.x << ", "
-                  << verts[0].position.y << ", "
-                  << verts[0].position.z << ")" << std::endl;
+    } catch (...) {
+        std::cerr << "Error desconocido." << std::endl;
+        return -1;
     }
     return 0;
 }

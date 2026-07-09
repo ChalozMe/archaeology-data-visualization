@@ -5,17 +5,19 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(OpenGL REQUIRED)
-find_package(glfw3 REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GLFW REQUIRED glfw3)
 
-# GLEW (puedes usar glad también)
-find_package(GLEW REQUIRED)
+# Buscar GLM (header-only)
+find_package(glm CONFIG REQUIRED)
 
-# GLM (no requiere compilación, solo include)
-find_package(glm REQUIRED)
-
-# STB Image - lo incluimos como código fuente (descarga stb_image.h)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/third_party)  # donde pongas stb_image.h
+include_directories(third_party)
+# Incluir directorios
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${GLFW_INCLUDE_DIRS}
+    ${glm_INCLUDE_DIRS}
+)
 
 add_executable(visor
     src/main.cc
@@ -25,7 +27,10 @@ add_executable(visor
     src/Camera.cc
     src/Shader.cc
     src/App.cc
+    src/glad.c          # <--- AÑADIDO
 )
 
-target_include_directories(visor PRIVATE ${GLFW_INCLUDE_DIRS} ${GLEW_INCLUDE_DIRS} ${GLM_INCLUDE_DIRS})
-target_link_libraries(visor ${OPENGL_LIBRARIES} ${GLFW_LIBRARIES} ${GLEW_LIBRARIES})
+target_link_libraries(visor
+    ${OPENGL_LIBRARIES}
+    ${GLFW_LIBRARIES}
+)

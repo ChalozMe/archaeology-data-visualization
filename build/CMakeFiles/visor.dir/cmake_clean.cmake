@@ -12,6 +12,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/visor.dir/src/Shader.cc.o.d"
   "CMakeFiles/visor.dir/src/Volume.cc.o"
   "CMakeFiles/visor.dir/src/Volume.cc.o.d"
+  "CMakeFiles/visor.dir/src/glad.c.o"
+  "CMakeFiles/visor.dir/src/glad.c.o.d"
   "CMakeFiles/visor.dir/src/main.cc.o"
   "CMakeFiles/visor.dir/src/main.cc.o.d"
   "visor"
@@ -19,6 +21,6 @@ file(REMOVE_RECURSE
 )
 
 # Per-language clean rules from dependency scanning.
-foreach(lang CXX)
+foreach(lang C CXX)
   include(CMakeFiles/visor.dir/cmake_clean_${lang}.cmake OPTIONAL)
 endforeach()

@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/chalo/projects/visorArque/src/glad.c" "CMakeFiles/visor.dir/src/glad.c.o" "gcc" "CMakeFiles/visor.dir/src/glad.c.o.d"
   "/home/chalo/projects/visorArque/src/App.cc" "CMakeFiles/visor.dir/src/App.cc.o" "gcc" "CMakeFiles/visor.dir/src/App.cc.o.d"
   "/home/chalo/projects/visorArque/src/Camera.cc" "CMakeFiles/visor.dir/src/Camera.cc.o" "gcc" "CMakeFiles/visor.dir/src/Camera.cc.o.d"
   "/home/chalo/projects/visorArque/src/Mesh.cc" "CMakeFiles/visor.dir/src/Mesh.cc.o" "gcc" "CMakeFiles/visor.dir/src/Mesh.cc.o.d"

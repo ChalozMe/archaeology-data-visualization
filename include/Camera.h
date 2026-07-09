@@ -1,6 +1,6 @@
 #pragma once
-#include <glm/glm.h>
-#include <glm/gtc/matrix_transform.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 class Camera {
 public:

@@ -85,12 +85,12 @@ clean: CMakeFiles/visor.dir/clean
 CMakeFiles/visor.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/visor.dir/build.make CMakeFiles/visor.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/visor.dir/build.make CMakeFiles/visor.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chalo/projects/visorArque/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Built target visor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chalo/projects/visorArque/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9 "Built target visor"
 .PHONY : CMakeFiles/visor.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/visor.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/chalo/projects/visorArque/build/CMakeFiles 8
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chalo/projects/visorArque/build/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/visor.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/chalo/projects/visorArque/build/CMakeFiles 0
 .PHONY : CMakeFiles/visor.dir/rule
@@ -102,7 +102,7 @@ visor: CMakeFiles/visor.dir/rule
 # codegen rule for target.
 CMakeFiles/visor.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/visor.dir/build.make CMakeFiles/visor.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chalo/projects/visorArque/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Finished codegen for target visor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chalo/projects/visorArque/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9 "Finished codegen for target visor"
 .PHONY : CMakeFiles/visor.dir/codegen
 
 # clean rule for target.
