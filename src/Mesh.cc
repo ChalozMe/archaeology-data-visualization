@@ -1,35 +1,42 @@
 #include "Mesh.h"
 #include <iostream>
 
-Mesh::Mesh() : vao(0), vbo(0), vertexCount(0) {
-    // NO hacer nada de OpenGL aquí porque el contexto puede no estar activo
-}
+Mesh::Mesh() : initialized(false), vao(0), vbo(0), vertexCount(0) {}
 
 Mesh::~Mesh() {
-    if (vao) glDeleteVertexArrays(1, &vao);
-    if (vbo) glDeleteBuffers(1, &vbo);
+    if (initialized) {
+        glDeleteVertexArrays(1, &vao);
+        glDeleteBuffers(1, &vbo);
+    }
+}
+
+void Mesh::initGL() {
+    if (initialized) return;
+    glGenVertexArrays(1, &vao);
+    glGenBuffers(1, &vbo);
+    initialized = true;
 }
 
 void Mesh::setData(const float* vertices, size_t count, GLenum drawType) {
-    // Si no tenemos VAO/VBO, los creamos ahora
-    if (vao == 0) {
-        glGenVertexArrays(1, &vao);
-    }
-    if (vbo == 0) {
-        glGenBuffers(1, &vbo);
+    if (!vertices || count == 0) {
+        vertexCount = 0;
+        return;
     }
 
-    vertexCount = count / 6;
+    initGL();
+
+    vertexCount = count / 6;  // cada vértice: pos(3) + normal(3)
     if (vertexCount == 0) return;
 
     glBindVertexArray(vao);
-
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, count * sizeof(float), vertices, drawType);
 
+    // Posición
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
 
+    // Normal
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
 
@@ -38,8 +45,8 @@ void Mesh::setData(const float* vertices, size_t count, GLenum drawType) {
 }
 
 void Mesh::draw() const {
-    if (vertexCount == 0 || vao == 0) return;
+    if (!initialized || vertexCount == 0) return;
     glBindVertexArray(vao);
-    glDrawArrays(GL_TRIANGLE_STRIP, 0, static_cast<GLsizei>(vertexCount));
+    glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertexCount));
     glBindVertexArray(0);
 }

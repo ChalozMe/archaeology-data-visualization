@@ -12,6 +12,8 @@ public:
     size_t getVertexCount() const { return vertexCount; }
 
 private:
+    void initGL();
+    bool initialized;
     GLuint vao, vbo;
     size_t vertexCount;
 };
