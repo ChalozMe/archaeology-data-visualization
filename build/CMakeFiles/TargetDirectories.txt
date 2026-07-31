@@ -1,3 +1,0 @@
-/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/build/CMakeFiles/visor.dir
-/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/build/CMakeFiles/edit_cache.dir
-/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/build/CMakeFiles/rebuild_cache.dir
