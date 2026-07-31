@@ -1,10 +1,10 @@
 #version 330 core
 out vec4 FragColor;
 
-in vec3 FragPos;
-in vec3 Normal;
+in vec3 FragPos;   // en espacio de vista
+in vec3 Normal;    // en espacio de vista
 
-uniform vec3 lightDir;
+uniform vec3 lightDir;     // en espacio de vista
 uniform vec3 lightColor;
 uniform vec3 objectColor;
 
@@ -15,13 +15,14 @@ void main() {
 
     // Diffuse
     vec3 norm = normalize(Normal);
-    float diff = max(dot(norm, -normalize(lightDir)), 0.0);
+    vec3 lightDirNorm = normalize(lightDir);
+    float diff = max(dot(norm, -lightDirNorm), 0.0);
     vec3 diffuse = diff * lightColor;
 
     // Specular (Blinn-Phong)
     float specularStrength = 0.6;
-    vec3 viewDir = normalize(-FragPos); // asumiendo cámara en origen (ver nota)
-    vec3 halfDir = normalize(-normalize(lightDir) + viewDir);
+    vec3 viewDir = normalize(-FragPos);        // cámara en origen en espacio de vista
+    vec3 halfDir = normalize(-lightDirNorm + viewDir);
     float spec = pow(max(dot(norm, halfDir), 0.0), 32.0);
     vec3 specular = specularStrength * spec * lightColor;
 

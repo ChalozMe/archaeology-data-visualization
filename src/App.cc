@@ -52,6 +52,16 @@ bool App::init(int width, int height, const std::string& dataFolder) {
     glEnable(GL_DEPTH_TEST);
     glClearColor(0.15f, 0.15f, 0.15f, 1.0f);
 
+    // Calcular las esquinas del volumen
+    glm::vec3 minCorner(0.0f, 0.0f, 0.0f);
+    glm::vec3 maxCorner(volume.getWidth(), volume.getHeight(), volume.getDepth());
+
+    // Ajustar cámara para que todo quepa
+    int w, h;
+    glfwGetFramebufferSize(window, &w, &h);
+    float aspect = (h > 0) ? (float)w / h : 1.0f;
+    camera.fitToBox(minCorner, maxCorner, aspect);
+
     // Cargar volumen
     if (!volume.loadFromFolder(dataFolder)) {
         std::cerr << "[App] No se pudo cargar el volumen" << std::endl;
@@ -112,24 +122,23 @@ void App::updateProjection() {
 }
 
 void App::render() {
-    glm::vec3 camPos = glm::vec3(glm::inverse(camera.getViewMatrix()) * glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    shader.setVec3("viewPos", camPos);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     shader.use();
 
     // Matrices
     glm::mat4 model = glm::mat4(1.0f);
+    glm::mat4 view = camera.getViewMatrix();
     shader.setMat4("model", model);
-    shader.setMat4("view", camera.getViewMatrix());
+    shader.setMat4("view", view);
     shader.setMat4("projection", projection);
 
-    // Luz (direccional desde arriba a la derecha)
-    glm::vec3 lightDir = glm::normalize(glm::vec3(1.0f, 2.0f, 1.0f));
-    shader.setVec3("lightDir", lightDir);
+    // Luz direccional fija en el mundo
+    glm::vec3 lightDirWorld = glm::normalize(glm::vec3(1.0f, 2.0f, 1.0f));
+    // Transformar al espacio de vista (solo rotación, sin traslación)
+    glm::vec3 lightDirView = glm::normalize(glm::vec3(view * glm::vec4(lightDirWorld, 0.0f)));
+    shader.setVec3("lightDir", lightDirView);
     shader.setVec3("lightColor", glm::vec3(1.0f, 0.95f, 0.85f));
-
-    // Color del objeto (beige/marfil)
     shader.setVec3("objectColor", glm::vec3(0.9f, 0.85f, 0.75f));
 
     mesh.draw();
@@ -209,6 +218,17 @@ void App::keyCallback(GLFWwindow* window, int key, int scancode, int action, int
             app->cutPosition = std::min(1.0f, app->cutPosition + 0.05f);
             std::cout << "[App] Posición corte: " << app->cutPosition << std::endl;
             if (app->cutEnabled) app->updateInstances();
+            break;
+        case GLFW_KEY_R:  // Resetear vista
+            {
+                glm::vec3 minCorner(0,0,0);
+                glm::vec3 maxCorner(app->volume.getWidth(), app->volume.getHeight(), app->volume.getDepth());
+                int w, h;
+                glfwGetFramebufferSize(window, &w, &h);
+                float aspect = (h > 0) ? (float)w / h : 1.0f;
+                app->camera.fitToBox(minCorner, maxCorner, aspect);
+                std::cout << "[App] Vista reseteada" << std::endl;
+            }
             break;
         default: break;
     }

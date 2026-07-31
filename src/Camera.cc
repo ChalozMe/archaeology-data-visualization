@@ -1,5 +1,6 @@
 #include "Camera.h"
 #include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/constants.hpp>
 
 Camera::Camera(glm::vec3 center, float distance)
     : center(center), distance(distance) {}
@@ -29,4 +30,25 @@ glm::mat4 Camera::getViewMatrix() const {
 
 glm::mat4 Camera::getProjectionMatrix(float aspect) const {
     return glm::perspective(glm::radians(45.0f), aspect, 0.1f, 100.0f);
+}
+
+void Camera::fitToBox(const glm::vec3& minPoint, const glm::vec3& maxPoint, float aspect) {
+    // Calcular el centro y el radio de la esfera circunscrita
+    center = (minPoint + maxPoint) * 0.5f;
+    glm::vec3 diagonal = maxPoint - minPoint;
+    float radius = glm::length(diagonal) * 0.5f;
+
+    // Calcular distancia para que quepa en el viewport
+    // FOV vertical = 45 grados (0.785 rad), ajustamos por aspect para el horizontal
+    float fovRad = glm::radians(45.0f);
+    // Distancia vertical: radius / tan(fov/2)
+    float distVert = radius / tan(fovRad * 0.5f);
+    // Distancia horizontal: radius / tan(fov/2 * aspect)
+    float distHoriz = radius / tan(atan(tan(fovRad * 0.5f) * aspect));
+    // Tomar la mayor distancia para que quepa en ambos ejes
+    distance = glm::max(distVert, distHoriz) * 1.1f; // +10% de margen
+
+    // Resetear orientación (opcional: poner vista desde arriba-frente)
+    pitch = 30.0f;
+    yaw = -45.0f;
 }

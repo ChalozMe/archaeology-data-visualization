@@ -10,13 +10,19 @@ uniform mat4 model;
 uniform mat4 view;
 uniform mat4 projection;
 
-out vec3 FragPos;
-out vec3 Normal;
+out vec3 FragPos;   // en espacio de vista
+out vec3 Normal;    // en espacio de vista
 
 void main() {
-    // Traslación del cubo a la posición de la instancia
+    // Posición del vértice en espacio mundial
     vec4 worldPos = model * vec4(aPos + aInstancePos, 1.0);
-    FragPos = vec3(worldPos);
-    Normal = mat3(transpose(inverse(model))) * aNormal;
-    gl_Position = projection * view * worldPos;
+    
+    // Transformar a espacio de vista
+    vec4 viewPos = view * worldPos;
+    FragPos = vec3(viewPos);
+    
+    // Normal en espacio de vista (usando la matriz de vista-modelo)
+    Normal = mat3(transpose(inverse(view * model))) * aNormal;
+    
+    gl_Position = projection * viewPos;
 }

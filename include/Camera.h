@@ -15,6 +15,8 @@ public:
 
     float getDistance() const { return distance; }
 
+    void fitToBox(const glm::vec3& minPoint, const glm::vec3& maxPoint, float aspect);
+
 private:
     glm::vec3 center;
     float pitch = 30.0f;
