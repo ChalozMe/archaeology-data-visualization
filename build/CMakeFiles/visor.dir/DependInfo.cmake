@@ -8,15 +8,14 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/chalo/projects/visorArque/src/glad.c" "CMakeFiles/visor.dir/src/glad.c.o" "gcc" "CMakeFiles/visor.dir/src/glad.c.o.d"
-  "/home/chalo/projects/visorArque/src/App.cc" "CMakeFiles/visor.dir/src/App.cc.o" "gcc" "CMakeFiles/visor.dir/src/App.cc.o.d"
-  "/home/chalo/projects/visorArque/src/Camera.cc" "CMakeFiles/visor.dir/src/Camera.cc.o" "gcc" "CMakeFiles/visor.dir/src/Camera.cc.o.d"
-  "/home/chalo/projects/visorArque/src/Mesh.cc" "CMakeFiles/visor.dir/src/Mesh.cc.o" "gcc" "CMakeFiles/visor.dir/src/Mesh.cc.o.d"
-  "/home/chalo/projects/visorArque/src/MeshGenerator.cc" "CMakeFiles/visor.dir/src/MeshGenerator.cc.o" "gcc" "CMakeFiles/visor.dir/src/MeshGenerator.cc.o.d"
-  "/home/chalo/projects/visorArque/src/Shader.cc" "CMakeFiles/visor.dir/src/Shader.cc.o" "gcc" "CMakeFiles/visor.dir/src/Shader.cc.o.d"
-  "/home/chalo/projects/visorArque/src/Volume.cc" "CMakeFiles/visor.dir/src/Volume.cc.o" "gcc" "CMakeFiles/visor.dir/src/Volume.cc.o.d"
-  "/home/chalo/projects/visorArque/src/main.cc" "CMakeFiles/visor.dir/src/main.cc.o" "gcc" "CMakeFiles/visor.dir/src/main.cc.o.d"
-  "" "visor" "gcc" "CMakeFiles/visor.dir/link.d"
+  "/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/src/glad.c" "CMakeFiles/visor.dir/src/glad.c.o" "gcc" "CMakeFiles/visor.dir/src/glad.c.o.d"
+  "/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/src/App.cc" "CMakeFiles/visor.dir/src/App.cc.o" "gcc" "CMakeFiles/visor.dir/src/App.cc.o.d"
+  "/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/src/Camera.cc" "CMakeFiles/visor.dir/src/Camera.cc.o" "gcc" "CMakeFiles/visor.dir/src/Camera.cc.o.d"
+  "/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/src/Mesh.cc" "CMakeFiles/visor.dir/src/Mesh.cc.o" "gcc" "CMakeFiles/visor.dir/src/Mesh.cc.o.d"
+  "/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/src/MeshGenerator.cc" "CMakeFiles/visor.dir/src/MeshGenerator.cc.o" "gcc" "CMakeFiles/visor.dir/src/MeshGenerator.cc.o.d"
+  "/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/src/Shader.cc" "CMakeFiles/visor.dir/src/Shader.cc.o" "gcc" "CMakeFiles/visor.dir/src/Shader.cc.o.d"
+  "/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/src/Volume.cc" "CMakeFiles/visor.dir/src/Volume.cc.o" "gcc" "CMakeFiles/visor.dir/src/Volume.cc.o.d"
+  "/home/kmzc/Documents/UNSA/CG/TRABAJO_FINAL_LAB/KMS/archaeology-data-visualization/src/main.cc" "CMakeFiles/visor.dir/src/main.cc.o" "gcc" "CMakeFiles/visor.dir/src/main.cc.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

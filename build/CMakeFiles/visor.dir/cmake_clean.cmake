@@ -1,5 +1,4 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/visor.dir/link.d"
   "CMakeFiles/visor.dir/src/App.cc.o"
   "CMakeFiles/visor.dir/src/App.cc.o.d"
   "CMakeFiles/visor.dir/src/Camera.cc.o"

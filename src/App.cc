@@ -31,7 +31,7 @@ bool App::init(int width, int height, const std::string& dataFolder) {
 
     std::cout << "[DEBUG] Inicializando GLFW..." << std::endl;
     // Forzar Wayland (GLFW 3.4+)
-    glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_WAYLAND);
+    //glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_WAYLAND);
     if (!glfwInit()) {
         std::cerr << "[ERROR] glfwInit falló" << std::endl;
         return false;
