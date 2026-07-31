@@ -6,8 +6,8 @@ class Camera {
 public:
     Camera(glm::vec3 center = glm::vec3(0.0f), float distance = 10.0f);
     
-    void rotate(float deltaPitch, float deltaYaw);//arrastre mouse
-    void zoom(float delta);  //scroll
+    void rotate(float deltaPitch, float deltaYaw);
+    void zoom(float delta);
     void setCenter(const glm::vec3& c);
 
     glm::mat4 getViewMatrix() const;
@@ -17,7 +17,8 @@ public:
 
 private:
     glm::vec3 center;
-    float pitch, yaw;
+    float pitch = 30.0f;
+    float yaw   = -45.0f;
     float distance;
-    glm::vec3 up;
+    glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f);
 };

@@ -9,7 +9,7 @@ int main(int argc, char* argv[]) {
         std::string arg = argv[i];
         if ((arg == "--db-path" || arg == "-d") && i + 1 < argc) {
             dbPath = argv[++i];
-        } else if (arg == "--db-path" || arg == "-d") {
+        } else if ((arg == "--db-path" || arg == "-d")) {
             std::cerr << "Falta el valor para " << arg << std::endl;
             return -1;
         } else {
@@ -24,7 +24,7 @@ int main(int argc, char* argv[]) {
             std::cerr << "Fallo al inicializar la aplicación." << std::endl;
             return -1;
         }
-        std::cout << "Aplicación iniciada correctamente. Ejecutando..." << std::endl;
+        std::cout << "Aplicación iniciada correctamente." << std::endl;
         app.run();
         std::cout << "Aplicación terminada correctamente." << std::endl;
     } catch (const std::exception& e) {

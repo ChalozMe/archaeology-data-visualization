@@ -47,8 +47,8 @@ Esto generará el ejecutable `visor` dentro del directorio `build`.
 Ejecuta el visor desde el directorio raíz del proyecto para que encuentre los recursos relativos:
 
 ```bash
-./build/visor -d /ruta/a/la/base
-./build/visor
+./ArchaeologicalViewer --db-path ../data/Chiasmodon
+./ArchaeologicalViewer -d /ruta/a/la/base
 ```
 
 Si necesitas ejecutar desde otro directorio, asegúrate de que `data/tomografias`, `shaders/vertex.glsl` y `shaders/fragment.glsl` sean accesibles desde el directorio actual.

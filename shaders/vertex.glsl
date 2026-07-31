@@ -1,6 +1,10 @@
 #version 330 core
+
+// Atributos por vértice (cubo)
 layout (location = 0) in vec3 aPos;
 layout (location = 1) in vec3 aNormal;
+// Atributo de instancia
+layout (location = 2) in vec3 aInstancePos;
 
 uniform mat4 model;
 uniform mat4 view;
@@ -10,7 +14,9 @@ out vec3 FragPos;
 out vec3 Normal;
 
 void main() {
-    FragPos = vec3(model * vec4(aPos, 1.0));
+    // Traslación del cubo a la posición de la instancia
+    vec4 worldPos = model * vec4(aPos + aInstancePos, 1.0);
+    FragPos = vec3(worldPos);
     Normal = mat3(transpose(inverse(model))) * aNormal;
-    gl_Position = projection * view * vec4(FragPos, 1.0);
+    gl_Position = projection * view * worldPos;
 }

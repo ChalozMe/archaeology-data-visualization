@@ -14,6 +14,6 @@ public:
     bool isActive(int x, int y, int z) const;
 
 private:
-    int width, height, depth;
+    int width = 0, height = 0, depth = 0;
     std::vector<bool> data;
 };

@@ -15,7 +15,6 @@ public:
     bool init(int width, int height, const std::string& dataFolder);
     void run();
 
-    // Callbacks static ->  GLFW
     static void framebufferSizeCallback(GLFWwindow* window, int w, int h);
     static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
     static void cursorPosCallback(GLFWwindow* window, double xpos, double ypos);
@@ -23,7 +22,7 @@ public:
     static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 
 private:
-    GLFWwindow* window;
+    GLFWwindow* window = nullptr;
     int winWidth, winHeight;
 
     Volume volume;
@@ -32,17 +31,15 @@ private:
     Shader shader;
     glm::mat4 projection;
 
-    // Estado de corte
-    bool cutEnabled;
-    char cutAxis;     
-    float cutPosition; // 0..1
-    
-    //inputs
-    bool mouseDragging;
-    double lastMouseX, lastMouseY;
+    bool cutEnabled = false;
+    char cutAxis = 'Z';
+    float cutPosition = 0.5f;
+
+    bool mouseDragging = false;
+    double lastMouseX = 0.0, lastMouseY = 0.0;
 
     void processInput();
     void render();
-    void regenerateMesh();
+    void updateInstances();
     void updateProjection();
 };
