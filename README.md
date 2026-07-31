@@ -47,6 +47,7 @@ Esto generará el ejecutable `visor` dentro del directorio `build`.
 Ejecuta el visor desde el directorio raíz del proyecto para que encuentre los recursos relativos:
 
 ```bash
+./build/visor -d /ruta/a/la/base
 ./build/visor
 ```
 

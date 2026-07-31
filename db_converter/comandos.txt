@@ -1,0 +1,26 @@
+sudo apt update
+sudo apt install python3-venv python3-pip -y
+
+cd ~/carpeta
+python3 -m venv .venv
+
+activar el entorno:
+
+source .venv/bin/activate
+
+# Actualizar pip
+pip install --upgrade pip
+
+# Instalar las librerías necesarias para el script DICOM -> PNG
+pip install pydicom opencv-python numpy
+
+pip freeze > requirements.txt
+ #####################################################
+
+ Comandos útiles para recordar
+ Acción
+ Comando
+ Activar entorno        source .venv/bin/activate
+ Desactivar entorno     deactivate
+ Reinstalar             pip install -r requirements.txt
+ todo desde el archivo

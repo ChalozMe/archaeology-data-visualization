@@ -1,10 +1,26 @@
 #include "App.h"
 #include <iostream>
+#include <string>
 
-int main() {
+int main(int argc, char* argv[]) {
+    std::string dbPath = "./data";
+
+    for (int i = 1; i < argc; ++i) {
+        std::string arg = argv[i];
+        if ((arg == "--db-path" || arg == "-d") && i + 1 < argc) {
+            dbPath = argv[++i];
+        } else if (arg == "--db-path" || arg == "-d") {
+            std::cerr << "Falta el valor para " << arg << std::endl;
+            return -1;
+        } else {
+            std::cerr << "Argumento desconocido: " << arg << std::endl;
+            return -1;
+        }
+    }
+
     try {
         App app;
-        if (!app.init(1024, 768, "data/tomografias")) {
+        if (!app.init(1024, 768, dbPath)) {
             std::cerr << "Fallo al inicializar la aplicación." << std::endl;
             return -1;
         }
