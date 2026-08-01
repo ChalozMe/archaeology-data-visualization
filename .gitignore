@@ -2,7 +2,6 @@
 # CMake
 # ==========================================================
 /build/
-build/
 build-*/
 cmake-build-*/
 CMakeFiles/

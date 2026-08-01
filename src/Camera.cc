@@ -29,7 +29,7 @@ glm::mat4 Camera::getViewMatrix() const {
 }
 
 glm::mat4 Camera::getProjectionMatrix(float aspect) const {
-    return glm::perspective(glm::radians(45.0f), aspect, 0.1f, 100.0f);
+    return glm::perspective(glm::radians(45.0f), aspect, 0.1f, 5000.0f);
 }
 
 void Camera::fitToBox(const glm::vec3& minPoint, const glm::vec3& maxPoint, float aspect) {

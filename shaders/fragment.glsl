@@ -10,7 +10,7 @@ uniform vec3 objectColor;
 
 void main() {
     // Ambient
-    float ambientStrength = 0.25;
+    float ambientStrength = 0.55;
     vec3 ambient = ambientStrength * lightColor;
 
     // Diffuse
@@ -20,12 +20,13 @@ void main() {
     vec3 diffuse = diff * lightColor;
 
     // Specular (Blinn-Phong)
-    float specularStrength = 0.6;
+    float specularStrength = 1.0;
     vec3 viewDir = normalize(-FragPos);        // cámara en origen en espacio de vista
     vec3 halfDir = normalize(-lightDirNorm + viewDir);
     float spec = pow(max(dot(norm, halfDir), 0.0), 32.0);
     vec3 specular = specularStrength * spec * lightColor;
 
-    vec3 result = (ambient + diffuse + specular) * objectColor;
+    vec3 result = (ambient + diffuse) * objectColor + specular;
     FragColor = vec4(result, 1.0);
+    //FragColor = vec4(objectColor, 1.0); 
 }
